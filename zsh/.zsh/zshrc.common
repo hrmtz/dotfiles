@@ -59,7 +59,7 @@ bindkey '^S' history-incremental-search-forward
 if [[ -d ${HOME}/.zinit/bin ]]; then
   source "${HOME}/.zinit/bin/zinit.zsh"
 else
-  echo "[warn] zinit not found; run 'bash ~/project/dotfiles/install.sh' to set up"
+  echo "[warn] zinit not found; run 'bash ~/projects/dotfiles/install.sh' to set up"
 fi
 
 # Powerlevel10k 本体（テーマ）
@@ -95,7 +95,7 @@ alias gs='git status'
 
 # ===== モダン CLI ツール セットアップ =====
 # 注: 自動インストールは廃止。以下を手動実行してください:
-# $ bash ~/project/dotfiles/install-modern-tools.sh
+# $ bash ~/projects/dotfiles/install-modern-tools.sh
 
 # ===== モダン CLI エイリアス =====
 

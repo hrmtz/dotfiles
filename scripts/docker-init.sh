@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # docker-init.sh — Docker コンテナ起動時の初期化スクリプト
-# Usage: sudo bash ~/project/dotfiles/scripts/docker-init.sh
+# Usage: sudo bash ~/projects/dotfiles/scripts/docker-init.sh
 set -euo pipefail
 
 info()  { printf "[docker-init] %s\n" "$*"; }
