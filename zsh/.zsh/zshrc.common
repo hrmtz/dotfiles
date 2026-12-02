@@ -84,6 +84,11 @@ elif [[ -r "$HOME/.p10k.zsh" ]]; then
   source "$HOME/.p10k.zsh"
 fi
 
+# per-host prompt accent: ~/.zsh/p10k-host/<short hostname>.zsh (e.g. supernova = NVIDIA green)
+if [[ -r "$HOME/.zsh/p10k-host/${HOST%%.*}.zsh" ]]; then
+  source "$HOME/.zsh/p10k-host/${HOST%%.*}.zsh"
+fi
+
 ##### 共通 alias / PATH #####
 alias ll='ls -la'
 alias gs='git status'

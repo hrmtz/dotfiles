@@ -1,0 +1,10 @@
+# supernova (DGX Spark): NVIDIA green accent (#76B900) on os_icon / dir / ssh context.
+# Loaded by zshrc.common after the p10k config, only when ${HOST%%.*} == supernova.
+typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND='#76B900'
+typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND=232
+typeset -g POWERLEVEL9K_DIR_BACKGROUND='#76B900'
+typeset -g POWERLEVEL9K_DIR_FOREGROUND=232
+typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=236
+typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND=232
+typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
+typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND='#76B900'
