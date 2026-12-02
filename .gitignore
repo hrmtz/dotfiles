@@ -45,3 +45,6 @@ vim/.netrwhist
 .claude/.credentials.json
 .claude/.mcp.json
 .memory/
+
+# gh auth state (may hold a plaintext token when keyring is unavailable)
+gh/.config/gh/hosts.yml

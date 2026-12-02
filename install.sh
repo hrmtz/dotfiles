@@ -44,7 +44,8 @@ stow_packages() {
       elif [ -f "$target" ]; then
         mv "$target" "$target.bak"
       fi
-    done < <(cd "$DOTFILES_DIR/$pkg" && find . -type f)
+    # tracked files only: untracked/ignored leftovers (e.g. gh hosts.yml) must not displace local state
+    done < <(cd "$DOTFILES_DIR/$pkg" && git ls-files)
   done
   stow -v --no-folding -t "$HOME" "$@"
 }
