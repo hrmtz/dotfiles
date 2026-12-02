@@ -1,2 +1,4 @@
 # keep gh auth state machine-local (token may be written here); prefix also catches hosts.yml~ / .bak
 ^/\.config/gh/hosts\.yml.*
+# this file replaces stow's default ignore list: keep editor backups out
+.*~

@@ -47,4 +47,4 @@ vim/.netrwhist
 .memory/
 
 # gh auth state (may hold a plaintext token when keyring is unavailable)
-gh/.config/gh/hosts.yml
+gh/.config/gh/hosts.yml*

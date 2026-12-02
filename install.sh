@@ -53,13 +53,20 @@ stow_packages() {
 migrate_gh_hosts() {
   # Older installs symlinked ~/.config/gh/hosts.yml into this repo. Turn it into a
   # machine-local file, keeping its contents when the repo copy still exists.
-  local f="$HOME/.config/gh/hosts.yml" tgt
+  local f="$HOME/.config/gh/hosts.yml" tgt tdir want tmp
   [ -L "$f" ] || return 0
   tgt="$(readlink "$f")"
-  case "$tgt" in *dotfiles/gh/.config/gh/hosts.yml) ;; *) return 0 ;; esac
+  case "$tgt" in /*) ;; *) tgt="$(dirname "$f")/$tgt" ;; esac
+  tdir="$(cd "$(dirname "$tgt")" 2>/dev/null && pwd -P)" || return 0
+  want="$(cd "$DOTFILES_DIR/gh/.config/gh" && pwd -P)"
+  [ "$tdir/$(basename "$tgt")" = "$want/hosts.yml" ] || return 0
   if [ -e "$f" ]; then
-    cp -L "$f" "$f.local.tmp" && chmod 600 "$f.local.tmp" && mv -f "$f.local.tmp" "$f"
-    info "gh hosts.yml: repo symlink -> local file"
+    tmp="$(mktemp "$f.XXXXXX")" || { warn "gh hosts.yml: mktemp failed, left as is"; return 1; }
+    if cp -L "$f" "$tmp" && mv -f "$tmp" "$f"; then
+      info "gh hosts.yml: repo symlink -> local file"
+    else
+      rm -f "$tmp"; warn "gh hosts.yml: migration failed, left as is"; return 1
+    fi
   else
     rm "$f"
     warn "gh hosts.yml: removed dangling repo symlink; run 'gh auth login' if gh is logged out"
