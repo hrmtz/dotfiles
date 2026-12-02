@@ -44,10 +44,26 @@ stow_packages() {
       elif [ -f "$target" ]; then
         mv "$target" "$target.bak"
       fi
-    # tracked files only: untracked/ignored leftovers (e.g. gh hosts.yml) must not displace local state
-    done < <(cd "$DOTFILES_DIR/$pkg" && git ls-files)
+    # gh hosts.yml* is machine-local auth state (see gh/.stow-local-ignore): never displace it
+    done < <(cd "$DOTFILES_DIR/$pkg" && find . -type f ! -path './.config/gh/hosts.yml*')
   done
   stow -v --no-folding -t "$HOME" "$@"
+}
+
+migrate_gh_hosts() {
+  # Older installs symlinked ~/.config/gh/hosts.yml into this repo. Turn it into a
+  # machine-local file, keeping its contents when the repo copy still exists.
+  local f="$HOME/.config/gh/hosts.yml" tgt
+  [ -L "$f" ] || return 0
+  tgt="$(readlink "$f")"
+  case "$tgt" in *dotfiles/gh/.config/gh/hosts.yml) ;; *) return 0 ;; esac
+  if [ -e "$f" ]; then
+    cp -L "$f" "$f.local.tmp" && chmod 600 "$f.local.tmp" && mv -f "$f.local.tmp" "$f"
+    info "gh hosts.yml: repo symlink -> local file"
+  else
+    rm "$f"
+    warn "gh hosts.yml: removed dangling repo symlink; run 'gh auth login' if gh is logged out"
+  fi
 }
 
 fallback_link() {
@@ -181,6 +197,8 @@ main() {
   for _t in "${_targets[@]}"; do
     [ -L "$_t" ] && rm "$_t"
   done
+
+  migrate_gh_hosts
 
   if command -v stow >/dev/null 2>&1; then
     stow_packages "${COMMON_PACKAGES[@]}"
