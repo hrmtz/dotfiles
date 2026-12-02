@@ -1,6 +1,3 @@
-[user]
-	name = YOUR_NAME
-	email = YOUR_EMAIL
 [core]
 	excludesfile = ~/.gitignore_global
 	pager = delta
@@ -10,3 +7,6 @@
 	defaultBranch = main
 [delta]
 	navigate = true
+# machine-local identity / credential helpers (not tracked). keep LAST so it overrides.
+[include]
+	path = ~/.gitconfig.local
