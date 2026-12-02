@@ -57,8 +57,8 @@ migrate_gh_hosts() {
   [ -L "$f" ] || return 0
   tgt="$(readlink "$f")"
   case "$tgt" in /*) ;; *) tgt="$(dirname "$f")/$tgt" ;; esac
-  tdir="$(cd "$(dirname "$tgt")" 2>/dev/null && pwd -P)" || return 0
-  want="$(cd "$DOTFILES_DIR/gh/.config/gh" && pwd -P)"
+  tdir="$(cd -P "$(dirname "$tgt")" 2>/dev/null && pwd -P)" || return 0
+  want="$(cd -P "$DOTFILES_DIR/gh/.config/gh" && pwd -P)"
   [ "$tdir/$(basename "$tgt")" = "$want/hosts.yml" ] || return 0
   if [ -e "$f" ]; then
     tmp="$(mktemp "$f.XXXXXX")" || { warn "gh hosts.yml: mktemp failed, left as is"; return 1; }
