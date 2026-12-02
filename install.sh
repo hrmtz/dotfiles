@@ -88,6 +88,7 @@ fallback_link() {
     [git/.gitignore_global]=".gitignore_global"
     [vim/.vimrc]=".vimrc"
     [tmux/.config/tmux/tmux.conf]=".config/tmux/tmux.conf"
+    [tmux/.config/tmux/host]=".config/tmux/host"
   )
 
   for src_rel in "${!fallback_links[@]}"; do
