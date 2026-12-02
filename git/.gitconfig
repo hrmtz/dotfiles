@@ -7,6 +7,9 @@
 	defaultBranch = main
 [delta]
 	navigate = true
+[alias]
+	# dev -> main fast-forward + push. refuses if main has commits not in dev; always returns to dev
+	ship = "!f() { if [ -n \"$(git rev-list -1 dev..main)\" ]; then echo \"ship: main has commits not in dev, aborting\" >&2; return 1; fi; git checkout main && git merge --ff-only dev && git push origin main; rc=$?; git checkout dev; return $rc; }; f"
 # machine-local identity / credential helpers (not tracked). keep LAST so it overrides.
 [include]
 	path = ~/.gitconfig.local
